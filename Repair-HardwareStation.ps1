@@ -17,4 +17,4 @@ Start-Transcript -Path $logfile
 Stop-Service $service
 main
 Start-Service $service
-Stop-Transcript -Path $logfile
+Stop-Transcript
