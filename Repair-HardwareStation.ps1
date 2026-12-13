@@ -1,5 +1,7 @@
 $backupdir = "C:\GGIT\Software\pps\lshardware_config_backup"
 $targetdir = "C:\ProgramData\LS Retail\LS Hardware Station\devices"
+$service = "LS Hardware Station"
+$logfile = "log.txt"
 
 function main() {
     Remove-Item "$targetdir\*" -Force -ErrorAction SilentlyContinue
@@ -7,16 +9,12 @@ function main() {
     if (Test-Path $backupdir) {
         Copy-Item "$backupdir\*" $targetdir 
     } else {
-        LogError -Log "Unable to find $backupdir"
+        Write-Output "Unable to find $backupdir"
     }
 }
 
-function LogError() {
-    param (
-        [string] $log
-    )
-
-    Set-Content "log.txt" $log
-}
-
+Start-Transcript -Path $logfile
+Stop-Service $service
 main
+Start-Service $service
+Stop-Transcript -Path $logfile
