@@ -1,4 +1,4 @@
-$backupdir = "C:\GGIT\Software\pps\backup"
+$backupdir = "C:\GGIT\Software\pps\lshardware_config_backup"
 $sourcedir = "C:\ProgramData\LS Retail\LS Hardware Station\devices"
 
 function main() {
