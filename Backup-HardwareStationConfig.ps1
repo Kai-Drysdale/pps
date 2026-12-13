@@ -1,5 +1,6 @@
 $backupdir = "C:\GGIT\Software\pps\lshardware_config_backup"
 $sourcedir = "C:\ProgramData\LS Retail\LS Hardware Station\devices"
+$logfile = "log.txt"
 
 function main() {
     New-Item $backupdir -ItemType directory -ErrorAction SilentlyContinue
@@ -7,16 +8,10 @@ function main() {
     if (Test-Path $backupdir) {
         Copy-Item "$sourcedir/*" $backupdir 
     } else {
-        LogError -Log "Unable to backup LS Hardware Station Config Files"
+        Write-Output "Unable to backup LS Hardware Station Config Files"
     }
 }
 
-function LogError() {
-    param (
-        [string] $log
-    )
-
-    Set-Content "log.txt" $log
-}
-
+Start-Transcript -Path $logfile
 main
+Start-Transcript
