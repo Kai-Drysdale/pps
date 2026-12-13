@@ -5,9 +5,18 @@ function main() {
     New-Item $backupdir -ItemType directory -ErrorAction SilentlyContinue
     
     if (Test-Path $backupdir) {
-        Write-Output "hello"
         Copy-Item "$sourcedir/*" $backupdir 
+    } else {
+        LogError -Log "Unable to backup LS Hardware Station Config Files"
     }
+}
+
+function LogError() {
+    param (
+        [string] $log
+    )
+
+    Set-Content "log.txt" $log
 }
 
 main
