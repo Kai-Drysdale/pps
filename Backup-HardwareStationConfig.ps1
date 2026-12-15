@@ -14,4 +14,4 @@ function main() {
 
 Start-Transcript -Path $logfile
 main
-Start-Transcript
+Stop-Transcript
